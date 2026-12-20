@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Spotify Remote Bridge",
+  "version": "1.0.0",
+  "description": "Lets the Spotify Remote Minecraft mod use your already-open YouTube Music / Spotify tabs and skip skippable YouTube ads.",
+  "permissions": ["alarms"],
+  "host_permissions": [
+    "http://127.0.0.1:9334/*",
+    "https://music.youtube.com/*",
+    "https://www.youtube.com/*",
+    "https://open.spotify.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://music.youtube.com/*", "https://www.youtube.com/*"],
+      "js": ["content-yt.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://open.spotify.com/*"],
+      "js": ["content-spotify.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
